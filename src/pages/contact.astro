@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { company } from '../data/company';
+---
+<Layout title="Contact Us" description="Contact Mobi World Trading in Doha, Qatar. Office telephone +974 7474 1600 and HR email Hr@mobiworldtrading.com.">
+  <section class="page-hero"><div class="container"><h1>Contact Us</h1><p>Speak with our office about your software requirements.</p></div></section>
+  <section class="block alt">
+    <div class="container">
+      <div class="contact-box">
+        <h2>{company.name}</h2>
+        <dl>
+          <dt>Address</dt>
+          <dd><address>{company.address.line2}<br />{company.address.line3}</address></dd>
+          <dt>Office Contact</dt>
+          <dd><a href={company.phoneHref}>{company.phone}</a></dd>
+          <dt>HR Email</dt>
+          <dd><a href={company.hrEmailHref}>{company.hrEmail}</a></dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+</Layout>

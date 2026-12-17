@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CTA from '../components/CTA.astro';
+import { categories } from '../data/company';
+---
+<Layout title="Home" description="Mobi World Trading is a Doha-based software trading and technology solutions company helping businesses source and manage software, business applications and subscriptions.">
+  <section class="hero">
+    <div class="container">
+      <div>
+        <p class="eyebrow">Software Trading &amp; Technology Solutions · Doha, Qatar</p>
+        <h1>Reliable Software Solutions for Your Business</h1>
+        <p>Mobi World Trading helps businesses source and manage software solutions, business applications and technology subscriptions to support their everyday operations.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="/products-services/">Explore Our Solutions</a>
+          <a class="btn btn-secondary" href="/contact/">Contact Us</a>
+        </div>
+      </div>
+      <img src="/images/hero.svg" width="1200" height="720" alt="Illustration of business software dashboards and a security shield on a dark blue background" />
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container two">
+      <div>
+        <div class="rule"></div>
+        <h2>About Mobi World Trading</h2>
+        <p>Mobi World Trading is a software trading and technology solutions company based in Doha, Qatar. We supply and license existing software products, business software subscriptions and related services.</p>
+        <p>We work with businesses to understand their operational requirements, identify suitable software and manage purchasing, licensing and renewals, with customer support along the way.</p>
+        <a class="btn btn-outline" href="/about/">Learn More About Us</a>
+      </div>
+      <img src="/images/about.svg" width="600" height="440" alt="Illustration of a business application on a laptop" />
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="rule"></div>
+        <h2>Products &amp; Services</h2>
+        <p>Five areas of software supply, licensing and support for business customers.</p>
+      </div>
+      <div class="grid grid-3">
+        {categories.map((c) => (
+          <article class="card">
+            <img src={c.image} alt={c.alt} width="600" height="380" loading="lazy" />
+            <div class="body">
+              <h3>{c.title}</h3>
+              <p>{c.summary}</p>
+              <a class="more" href={`/products-services/#${c.id}`}>View details &rarr;</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container two">
+      <div>
+        <div class="rule"></div>
+        <h2>Software Procurement &amp; Customer Support</h2>
+        <p>Choosing, buying and keeping software up to date can take time away from running your business. We help with each stage.</p>
+        <ul class="ticks">
+          <li>Sourcing software products to suit your requirements</li>
+          <li>Licence procurement and subscription purchasing</li>
+          <li>Guidance when selecting software</li>
+          <li>Licence and subscription renewals</li>
+          <li>Activation and customer support</li>
+        </ul>
+        <a class="btn btn-outline" href="/products-services/#procurement-support">Procurement &amp; Support</a>
+      </div>
+      <img src="/images/cat-procurement.svg" width="600" height="380" alt="Illustration of a checklist and licence key" loading="lazy" />
+    </div>
+  </section>
+  <CTA />
+</Layout>

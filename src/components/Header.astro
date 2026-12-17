@@ -1,0 +1,31 @@
+---
+import { company, nav } from '../data/company';
+const path = Astro.url.pathname;
+---
+<div class="topline">
+  <div class="container">
+    <a href={company.phoneHref}>Tel: {company.phone}</a>
+    <span>Doha, Qatar</span>
+  </div>
+</div>
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="/"><img src={company.logo} alt="Mobi World Trading" width="248" height="46" /></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul>
+        {nav.map((n) => (
+          <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+<script>
+  const btn = document.querySelector('.menu-btn');
+  const nav = document.getElementById('site-nav');
+  btn?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(!!open));
+  });
+</script>

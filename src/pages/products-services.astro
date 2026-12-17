@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CTA from '../components/CTA.astro';
+import { categories } from '../data/company';
+---
+<Layout title="Products & Services" description="Software supply, licensing and support from Mobi World Trading: ERP and business software, security software, productivity software, business email and cloud services, and procurement support.">
+  <section class="page-hero"><div class="container"><h1>Products &amp; Services</h1><p>Software supply, licensing, subscriptions and support for business customers across five categories.</p></div></section>
+
+  <section class="block">
+    <div class="container">
+      {categories.map((c, i) => (
+        <article class="cat" id={c.id}>
+          <img src={c.image} alt={c.alt} width="600" height="380" loading="lazy" />
+          <div>
+            <p class="num">0{i + 1}</p>
+            <h2>{c.title}</h2>
+            <p>{c.summary}</p>
+            <ul class="ticks">{c.items.map((it) => <li>{it}</li>)}</ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <CTA />
+</Layout>

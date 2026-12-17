@@ -1,0 +1,30 @@
+---
+import { company, nav } from '../data/company';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container cols">
+    <div>
+      <img src={company.logoWhite} alt="Mobi World Trading" width="238" height="44" />
+      <p>{company.tagline}. Helping businesses source, purchase and manage software solutions.</p>
+    </div>
+    <div>
+      <h2>Pages</h2>
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        <li><a href="/privacy-policy/">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <address>
+        {company.address.line1}<br />{company.address.line2}<br />{company.address.line3}
+      </address>
+      <ul style="margin-top:12px">
+        <li>Office: <a href={company.phoneHref}>{company.phone}</a></li>
+        <li>HR: <a href={company.hrEmailHref}>{company.hrEmail}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal"><div class="container">&copy; {year} {company.name}. All rights reserved.</div></div>
+</footer>
